@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Beranda - NOVELKU</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" th:href="@{/css/navbar.css}" />
+  <link rel="stylesheet" th:href="@{/css/genre.css}" />
+  <link rel="stylesheet" th:href="@{/css/index.css}" />
+  <link rel="stylesheet" th:href="@{/css/diskon.css}" />
+</head>
+
+<body id="home">
+
+  <div th:replace="~{fragments/navbar :: navbar}"></div>
+  <!-- Hero section -->
+  <section class="hero" id="hero">
+    <h1>Selamat Datang di NOVELKU</h1>
+    <p>Temukan ribuan novel menarik, dari best seller hingga digital original!</p>
+    <a href="#" class="btn btn-novel mt-4">Jelajahi Koleksi</a>
+  </section>
+
+  <div class="section-wrapper">
+    <button class="nav-btn left" onclick="scrollBooks(-1)">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+
+    <section class="novel-section .bg-black">
+    </section>
+
+    <button class="nav-btn right" onclick="scrollBooks(1)">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+
+    <section class="novel-section .bg-black">
+      <h2 class="section-title text-center mb-4">Novel Best Seller</h2>
+      <div class="novel-container" id="scrollContainer">
+
+        <div class="novel-card">
+          <div class="left-section">
+            <img src="https://upload.wikimedia.org/wikipedia/id/b/bf/Harry_Potter_and_the_Sorcerer%27s_Stone.jpg"
+              alt="Harry Potter" class="novel-cover">
+            <div class="cover-icons">
+              <button class="icon-btn like-btn" title="Suka" th:data-novel-id="9"
+                th:classappend="${likedStatus.get(9)} ? 'liked'">
+                <i class="fas fa-heart"></i>
+              </button>
+              <button class="icon-btn cart-icon add-to-cart-btn" title="Tambah ke Keranjang" data-novel-id="9">
+                <i class="fas fa-cart-plus"></i>
+                <span class="tooltip-text">Tambah ke Keranjang</span>
+              </button>
+              <a th:href="@{/genre(tipe='fantasi')}">
+                <button class="icon-btn genre-icon">
+                  <i class="fas fa-tags"></i>
+                  <span class="tooltip-text">Lihat genre serupa</span>
+                </button>
+              </a>
+            </div>
+          </div>
+          <div class="novel-details">
+            <h4 class="novel-title">Harry Potter and the Sorcerer's Stone</h4>
+            <p class="novel-author">by J. K. Rowling</p>
+            <div class="novel-rating">
+              ★ ★ ★ ★ ★ <span class="novel-voters">(2.997 voters)</span>
+            </div>
+            <p class="novel-desc">
+              Masuki dunia sihir penuh petualangan dan misteri bersama Harry Potter di novel fantasi
+              legendaris karya J.K. Rowling ini.
+            </p>
+            <a th:href="@{/detail/{id}(id=9)}">
+              <button class="btn-see-book">See The Book</button>
+            </a>
+          </div>
+        </div>
+
+        <div class="novel-card">
+          <div class="left-section">
+            <img src="https://upload.wikimedia.org/wikipedia/en/6/6c/Solo_Leveling_Volume_1_Cover.jpg"
+              alt="Solo Leveling" class="novel-cover">
+            <div class="cover-icons">
+              <button class="icon-btn like-btn" title="Suka" th:data-novel-id="11"
+                th:classappend="${likedStatus.get(11)} ? 'liked'">
+                <i class="fas fa-heart"></i>
+              </button>
+              <button class="icon-btn cart-icon add-to-cart-btn" title="Tambah ke Keranjang" data-novel-id="11">
+                <i class="fas fa-cart-plus"></i>
+                <span class="tooltip-text">Tambah ke Keranjang</span>
+              </button>
+              <a th:href="@{/genre(tipe='fantasi')}">
+                <button class="icon-btn genre-icon">
+                  <i class="fas fa-tags"></i>
+                  <span class="tooltip-text">Lihat genre serupa</span>
+                </button>
+              </a>
+            </div>
+          </div>
+          <div class="novel-details">
+            <h4 class="novel-title">Solo Leveling</h4>
+            <p class="novel-author">by Chugong</p>
+            <div class="novel-rating">
+              ★ ★ ★ ★ ★ <span class="novel-voters">(1.564 voters)</span>
+            </div>
+            <p class="novel-desc">
+              Petualangan Sung Jin-Woo naik level dari terlemah menjadi terkuat dalam dunia penuh monster
+              dan gerbang misterius.
+            </p>
+            <a th:href="@{/detail/{id}(id=11)}">
+              <button class="btn-see-book">See The Book</button>
+            </a>
+          </div>
+        </div>
+
+        <div class="novel-card">
+          <div class="left-section">
+            <img src="https://upload.wikimedia.org/wikipedia/id/8/8e/Laskar_pelangi_sampul.jpg" alt="Laskar Pelangi"
+              class="novel-cover">
+            <div class="cover-icons">
+              <button class="icon-btn like-btn" title="Suka" th:data-novel-id="10"
+                th:classappend="${likedStatus.get(10)} ? 'liked'">
+                <i class="fas fa-heart"></i>
+              </button>
+              <button class="icon-btn cart-icon add-to-cart-btn" title="Tambah ke Keranjang" data-novel-id="10">
+                <i class="fas fa-cart-plus"></i>
+                <span class="tooltip-text">Tambah ke Keranjang</span>
+              </button>
+              <a th:href="@{/genre(tipe='inspiratif')}">
+                <button class="icon-btn genre-icon">
+                  <i class="fas fa-tags"></i>
+                  <span class="tooltip-text">Lihat genre serupa</span>
+                </button>
+              </a>
+            </div>
+          </div>
+          <div class="novel-details">
+            <h4 class="novel-title">Laskar Pelangi</h4>
+            <p class="novel-author">by Andrea Hirata</p>
+            <div class="novel-rating">
+              ★ ★ ★ ★ ★ <span class="novel-voters">(1.987 voters)</span>
+            </div>
+            <p class="novel-desc">
+              Kisah inspiratif anak-anak Belitong yang penuh semangat, mimpi besar, dan perjuangan
+              menghadapi keterbatasan pendidikan.
+            </p>
+            <a th:href="@{/detail/{id}(id=10)}">
+              <button class="btn-see-book">See The Book</button>
+            </a>
+          </div>
+        </div>
+
+        <div class="novel-card">
+          <div class="left-section">
+            <img src="https://cdn.gramedia.com/uploads/items/9786020332956_Bumi-New-Cover.jpg" alt="Bumi"
+              class="novel-cover">
+            <div class="cover-icons">
+              <button class="icon-btn like-btn" title="Suka" th:data-novel-id="12"
+                th:classappend="${likedStatus.get(12)} ? 'liked'">
+                <i class="fas fa-heart"></i>
+              </button>
+              <button class="icon-btn cart-icon add-to-cart-btn" title="Tambah ke Keranjang" data-novel-id="12">
+                <i class="fas fa-cart-plus"></i>
+                <span class="tooltip-text">Tambah ke Keranjang</span>
+              </button>
+              <a th:href="@{/genre(tipe='fantasi')}">
+                <button class="icon-btn genre-icon">
+                  <i class="fas fa-tags"></i>
+                  <span class="tooltip-text">Lihat genre serupa</span>
+                </button>
+              </a>
+            </div>
+          </div>
+          <div class="novel-details">
+            <h4 class="novel-title">Bumi</h4>
+            <p class="novel-author">by Tere Liye</p>
+            <div class="novel-rating">
+              ★ ★ ★ ★ ★ <span class="novel-voters">(1.334 voters)</span>
+            </div>
+            <p class="novel-desc">
+              Perjalanan Raib dan sahabatnya melintasi dunia paralel, menghadapi misteri, kekuatan magis,
+              dan bahaya tersembunyi.
+            </p>
+            <a th:href="@{/detail/{id}(id=12)}">
+              <button class="btn-see-book">See The Book</button>
+            </a>
+          </div>
+        </div>
+
+        <div class="novel-card">
+          <div class="left-section">
+            <img src="https://cdn.gramedia.com/uploads/items/9786024246945_Laut-Bercerita.jpg" alt="Laut Bercerita"
+              class="novel-cover">
+            <div class="cover-icons">
+              <button class="icon-btn like-btn" title="Suka" th:data-novel-id="13"
+                th:classappend="${likedStatus.get(13)} ? 'liked'">
+                <i class="fas fa-heart"></i>
+              </button>
+              <button class="icon-btn cart-icon add-to-cart-btn" title="Tambah ke Keranjang" data-novel-id="13">
+                <i class="fas fa-cart-plus"></i>
+                <span class="tooltip-text">Tambah ke Keranjang</span>
+              </button>
+              <a th:href="@{/genre(tipe='romance')}">
+                <button class="icon-btn genre-icon">
+                  <i class="fas fa-tags"></i>
+                  <span class="tooltip-text">Lihat genre serupa</span>
+                </button>
+              </a>
+            </div>
+          </div>
+          <div class="novel-details">
+            <h4 class="novel-title">Laut Bercerita</h4>
+            <p class="novel-author">by Leila S. Chudori</p>
+            <div class="novel-rating">
+              ★ ★ ★ ★ ★ <span class="novel-voters">(1.122 voters)</span>
+            </div>
+            <p class="novel-desc">
+              Potret pilu perjuangan aktivis muda era Orde Baru, tentang kehilangan, harapan, dan luka
+              sejarah yang dalam.
+            </p>
+            <a th:href="@{/detail/{id}(id=13)}">
+              <button class="btn-see-book">See The Book</button>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <button class="nav-btn right" onclick="scrollBooks(1)">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <div th:replace="~{fragments/genre :: genre}"></div>
+
+  <div class="container">
+    <!-- Left: Promo Diskon -->
+    <div class="left">
+      <div class="promo-content">
+        <img src="https://th.bing.com/th/id/OIP.gRA4vBrWl1TX3RU8dC5unwAAAA?w=118&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7"
+          alt="Cover Novel" class="promo-img" />
+        <div class="promo-text">
+          <div class="promo-tag">🔥 Promo Spesial</div>
+          <div class="promo-title">Diskon Hingga 50%</div>
+          <div class="book-name">Novel: "3726 mdpl"</div>
+          <div class="price"><del>Rp80.000</del><strong> Rp40.000</strong></div>
+          <button>Beli Sekarang</button>
+        </div>
+      </div>
+
+      <!-- Penawaran Terbatas -->
+      <div class="limited-offer">
+        <div class="clock-icon">⏳</div>
+        <div class="offer-text">
+          <h4>Penawaran Terbatas!</h4>
+          <p>Berlaku hanya sampai pukul <strong>23:59</strong> malam ini. Jangan lewatkan!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Scrollable Book List -->
+    <div class="scroll-section">
+      <div class="scroll-wrapper">
+        <div class="book-card">
+          <img src="https://th.bing.com/th/id/OIP.APIAdyguMRyPxxTETVQ9sQHaKn?w=208&h=299&c=7&r=0&o=5&dpr=1.3&pid=1.7"
+            alt="Cover Novel" class="promo-img" />
+          <div class="book-info">
+            <h3>Omniscient Reader's Viewpoint</h3>
+            <p class="author">Sing Shong</p>
+            <p class="price"><del>Rp78.000</del> <strong> Rp68.000</strong></p>
+          </div>
+        </div>
+        <div class="book-card">
+          <img src="https://th.bing.com/th/id/OIP.-SgsKMGoRV7B1xyeCoJmWgHaLJ?w=119&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7"
+            alt="Cover Novel" class="promo-img" />
+          <div class="book-info">
+            <h3>Charlie dan Pabrik Coklat</h3>
+            <p class="author">Roald Dahl</p>
+            <p class="price"><del>Rp75.000</del> <strong> Rp60.000</strong></p>
+          </div>
+        </div>
+        <div class="book-card">
+          <img src="https://www.themoviedb.org/t/p/original/44dKzGtSDw0oFHEvAduduwjyVSZ.jpg" alt="Cover Novel"
+            class="promo-img" />
+          <div class="book-info">
+            <h3>The Chronicles of Narnia</h3>
+            <p class="author">Clive Staples Lewis
+
+            </p>
+            <p class="price"><del>Rp68.000</del> <strong> Rp60.000</strong></p>
+          </div>
+        </div>
+        <div class="book-card">
+          <img src="https://upload.wikimedia.org/wikipedia/id/b/bf/Harry_Potter_and_the_Sorcerer%27s_Stone.jpg"
+            alt="Cover Novel" class="promo-img" />
+          <div class="book-info">
+            <h3>Harry Potter and the Sorcerer's Stone</h3>
+            <p class="author">J. K. Rowling</p>
+            <p class="price"><del>Rp100.000</del> <strong> Rp80.000</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-5 py-4 bg-black text-center text-white border-top border-secondary">
+    <div class="container">
+      <p class="mb-1">&copy; 2025 NOVELKU. Apakah akan jadi web ilegal di masa depan?</p>
+      <p class="mb-0">
+        <a href="#" class="text-decoration-none text-light me-3">Tentang Kami</a>
+        <a href="#" class="text-decoration-none text-light me-3">Tim 5</a>
+        <a href="#" class="text-decoration-none text-light">Mengucapkan Terimakasih</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const container = document.getElementById('scrollContainer');
+
+    function scrollBooks(direction) {
+      container.scrollBy({ left: direction * 600, behavior: 'smooth' });
+    }
+
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+
+    container.addEventListener('mousedown', (e) => {
+      isDown = true;
+      container.classList.add('active');
+      startX = e.pageX - container.offsetLeft;
+      scrollLeft = container.scrollLeft;
+    });
+
+    container.addEventListener('mouseleave', () => {
+      isDown = false;
+      container.classList.remove('active');
+    });
+
+    container.addEventListener('mouseup', () => {
+      isDown = false;
+      container.classList.remove('active');
+    });
+
+    container.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - container.offsetLeft;
+      const walk = x - startX;
+      container.scrollLeft = scrollLeft - walk;
+    });
+  </script>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      const input = $('.search-wrapper input');
+      const suggestionBox = $('<ul class="list-group position-absolute w-100 mt-1 bg-white shadow" style="z-index: 999;"></ul>');
+      $('.search-wrapper').append(suggestionBox);
+      suggestionBox.hide();
+
+      input.on('input', function () {
+        const query = $(this).val().trim();
+
+        if (query.length === 0) {
+          suggestionBox.hide();
+          return;
+        }
+
+        $.ajax({
+          url: '/search',
+          type: 'GET',
+          data: { query: query },
+          success: function (data) {
+            suggestionBox.empty();
+
+            if (!data || data.length === 0) {
+              suggestionBox.hide();
+              return;
+            }
+
+            data.forEach(function (novel) {
+              const listItem = $(`
+              <li class="list-group-item list-group-item-action d-flex align-items-center gap-2">
+                <img src="${novel.cover}" alt="cover" width="40" height="60" style="object-fit: cover; border-radius: 4px;">
+                <span>${novel.judul}</span>
+              </li>
+            `);
+
+              // Isi input saat diklik
+              listItem.on('click', function () {
+                input.val(novel.judul);
+                suggestionBox.hide();
+              });
+
+              suggestionBox.append(listItem);
+            });
+
+            suggestionBox.show();
+          },
+          error: function () {
+            suggestionBox.hide();
+          }
+        });
+      });
+
+      // Tutup jika klik di luar
+      $(document).on('click', function (e) {
+        if (!$(e.target).closest('.search-wrapper').length) {
+          suggestionBox.hide();
+        }
+      });
+    });
+  </script>
+
+  <div id="toast-notification" class="toast-notification"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script th:src="@{/js/interactive-buttons.js}"></script>
+
+</body>
+
+</html>
